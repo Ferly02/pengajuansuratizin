@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - Sistem Izin Siswa</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        body {
+            background-color: #f8f9fa;
+        }
+        .sidebar {
+            min-height: 100vh;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+        .sidebar .nav-link {
+            color: rgba(255,255,255,0.8);
+            padding: 12px 20px;
+            margin: 5px 10px;
+            border-radius: 8px;
+            transition: all 0.3s;
+        }
+        .sidebar .nav-link:hover, .sidebar .nav-link.active {
+            background: rgba(255,255,255,0.2);
+            color: white;
+        }
+        .content-wrapper {
+            padding: 30px;
+        }
+        .card {
+            border: none;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            margin-bottom: 20px;
+        }
+        .stat-card {
+            padding: 20px;
+            border-left: 4px solid;
+        }
+        .stat-card.primary { border-color: #667eea; }
+        .stat-card.success { border-color: #28a745; }
+        .stat-card.warning { border-color: #ffc107; }
+        .stat-card.danger { border-color: #dc3545; }
+        .badge-status {
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 12px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container-fluid">
+        <div class="row">
+            <!-- Sidebar -->
+            <div class="col-md-2 sidebar p-0">
+                <div class="p-4 text-center border-bottom border-white border-opacity-25">
+                    <i class="fas fa-school fa-3x mb-2"></i>
+                    <h5>Sistem Izin</h5>
+                    <small>@ViewBag.FullName</small>
+                </div>
+                <nav class="nav flex-column mt-3">
+                    <a class="nav-link" href="@Url.Action("Index", "Dashboard")">
+                        <i class="fas fa-home"></i> Dashboard
+                    </a>
+                    
+                    @if (ViewBag.Role == eXpressAPP.Models.UserRole.Siswa)
+                    {
+                        <a class="nav-link" href="@Url.Action("Index", "Izin")">
+                            <i class="fas fa-file-alt"></i> Izin Saya
+                        </a>
+                        <a class="nav-link" href="@Url.Action("Create", "Izin")">
+                            <i class="fas fa-plus-circle"></i> Ajukan Izin
+                        </a>
+                    }
+                    
+                    @if (ViewBag.Role == eXpressAPP.Models.UserRole.Guru)
+                    {
+                        <a class="nav-link" href="@Url.Action("Index", "Verifikasi")">
+                            <i class="fas fa-check-circle"></i> Verifikasi Izin
+                        </a>
+                    }
+                    
+                    @if (ViewBag.Role == eXpressAPP.Models.UserRole.Admin)
+                    {
+                        <a class="nav-link" href="@Url.Action("Index", "Admin")">
+                            <i class="fas fa-users"></i> Kelola Data
+                        </a>
+                        <a class="nav-link" href="@Url.Action("Laporan", "Admin")">
+                            <i class="fas fa-chart-bar"></i> Laporan
+                        </a>
+                    }
+                    
+                    <hr class="border-white border-opacity-25 mx-3">
+                    <a class="nav-link" href="@Url.Action("Logout", "Auth")">
+                        <i class="fas fa-sign-out-alt"></i> Logout
+                    </a>
+                </nav>
+            </div>
+
+            <!-- Content -->
+            <div class="col-md-10 content-wrapper">
+                @if (TempData["Success"] != null)
+                {
+                    <div class="alert alert-success alert-dismissible fade show">
+                        <i class="fas fa-check-circle"></i> @TempData["Success"]
+                        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                    </div>
+                }
+                
+                @if (TempData["Error"] != null)
+                {
+                    <div class="alert alert-danger alert-dismissible fade show">
+                        <i class="fas fa-exclamation-circle"></i> @TempData["Error"]
+                        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                    </div>
+                }
+
+                @RenderBody()
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

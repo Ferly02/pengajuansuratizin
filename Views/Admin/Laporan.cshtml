@@ -1,0 +1,308 @@
+@model IEnumerable<eXpressAPP.Models.Izin>
+@{
+    ViewData["Title"] = "Laporan Izin";
+    Layout = "_LayoutDashboard";
+}
+
+<h2 class="mb-4"><i class="fas fa-chart-bar"></i> Laporan Izin Siswa</h2>
+
+<!-- Filter Section -->
+<div class="card mb-4 no-print">
+    <div class="card-body">
+        <h5 class="card-title mb-3"><i class="fas fa-filter"></i> Filter Laporan</h5>
+        <form method="get" asp-action="Laporan">
+            <div class="row">
+                <div class="col-md-3">
+                    <label class="form-label">Status</label>
+                    <select name="filter" class="form-select">
+                        <option value="">Semua Status</option>
+                        <option value="Menunggu" selected="@(ViewBag.Filter == "Menunggu")">Menunggu</option>
+                        <option value="Disetujui" selected="@(ViewBag.Filter == "Disetujui")">Disetujui</option>
+                        <option value="Ditolak" selected="@(ViewBag.Filter == "Ditolak")">Ditolak</option>
+                    </select>
+                </div>
+                <div class="col-md-3">
+                    <label class="form-label">Tanggal Mulai</label>
+                    <input type="date" name="startDate" class="form-control" value="@ViewBag.StartDate">
+                </div>
+                <div class="col-md-3">
+                    <label class="form-label">Tanggal Selesai</label>
+                    <input type="date" name="endDate" class="form-control" value="@ViewBag.EndDate">
+                </div>
+                <div class="col-md-3">
+                    <label class="form-label">&nbsp;</label>
+                    <button type="submit" class="btn btn-primary w-100">
+                        <i class="fas fa-search"></i> Filter
+                    </button>
+                </div>
+            </div>
+        </form>
+    </div>
+</div>
+
+<!-- Statistics -->
+<div class="row mb-4">
+    <div class="col-md-3">
+        <div class="card stat-card primary">
+            <h3>@ViewBag.TotalIzin</h3>
+            <p class="text-muted mb-0">Total Izin</p>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card stat-card warning">
+            <h3>@ViewBag.TotalMenunggu</h3>
+            <p class="text-muted mb-0">Menunggu</p>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card stat-card success">
+            <h3>@ViewBag.TotalDisetujui</h3>
+            <p class="text-muted mb-0">Disetujui</p>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card stat-card danger">
+            <h3>@ViewBag.TotalDitolak</h3>
+            <p class="text-muted mb-0">Ditolak</p>
+        </div>
+    </div>
+</div>
+
+<!-- Data Table -->
+<div class="card">
+    <div class="card-body">
+        <div class="d-flex justify-content-between align-items-center mb-3 no-print">
+            <h5 class="card-title mb-0">Data Izin</h5>
+            <div>
+                <button class="btn btn-success" onclick="exportToExcel()">
+                    <i class="fas fa-file-excel"></i> Export Excel
+                </button>
+                <button class="btn btn-danger" onclick="exportToPDF()">
+                    <i class="fas fa-file-pdf"></i> Export PDF
+                </button>
+                <button class="btn btn-info" onclick="window.print()">
+                    <i class="fas fa-print"></i> Print
+                </button>
+            </div>
+        </div>
+
+        <!-- Print Header (only visible when printing) -->
+        <div class="print-only" style="display: none;">
+            <div class="text-center mb-4">
+                <h3>LAPORAN IZIN SISWA</h3>
+                <h5>Sistem Izin Siswa</h5>
+                <p class="mb-0">Tanggal Cetak: @DateTime.Now.ToString("dd MMMM yyyy HH:mm")</p>
+                @if (!string.IsNullOrEmpty(ViewBag.Filter))
+                {
+                    <p class="mb-0">Filter Status: @ViewBag.Filter</p>
+                }
+                @if (!string.IsNullOrEmpty(ViewBag.StartDate) || !string.IsNullOrEmpty(ViewBag.EndDate))
+                {
+                    <p class="mb-0">Periode: @ViewBag.StartDate - @ViewBag.EndDate</p>
+                }
+            </div>
+        </div>
+
+        @if (Model.Any())
+        {
+            <div class="table-responsive">
+                <table class="table table-hover table-bordered" id="laporanTable">
+                    <thead class="table-light">
+                        <tr>
+                            <th>No</th>
+                            <th>Tanggal</th>
+                            <th>Nama Siswa</th>
+                            <th>Kelas</th>
+                            <th>Jenis Izin</th>
+                            <th>Periode</th>
+                            <th>Status</th>
+                            <th>Verifikator</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @{ int no = 1; }
+                        @foreach (var izin in Model)
+                        {
+                            <tr>
+                                <td>@no</td>
+                                <td>@izin.TanggalPengajuan.ToString("dd/MM/yyyy")</td>
+                                <td>@izin.Siswa?.User?.FullName</td>
+                                <td>@izin.Siswa?.Kelas</td>
+                                <td>@izin.JenisIzin?.Nama</td>
+                                <td>
+                                    @izin.TanggalMulai.ToString("dd/MM/yyyy") - 
+                                    @izin.TanggalSelesai.ToString("dd/MM/yyyy")
+                                </td>
+                                <td>
+                                    @if (izin.Status == eXpressAPP.Models.StatusIzin.Menunggu)
+                                    {
+                                        <span class="badge bg-warning text-dark">Menunggu</span>
+                                    }
+                                    else if (izin.Status == eXpressAPP.Models.StatusIzin.Disetujui)
+                                    {
+                                        <span class="badge bg-success">Disetujui</span>
+                                    }
+                                    else
+                                    {
+                                        <span class="badge bg-danger">Ditolak</span>
+                                    }
+                                </td>
+                                <td>@(izin.VerifiedByGuru?.User?.FullName ?? "-")</td>
+                            </tr>
+                            no++;
+                        }
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- Print Footer -->
+            <div class="print-only mt-4" style="display: none;">
+                <div class="row">
+                    <div class="col-6">
+                        <p class="mb-0"><strong>Total Izin:</strong> @ViewBag.TotalIzin</p>
+                        <p class="mb-0"><strong>Menunggu:</strong> @ViewBag.TotalMenunggu</p>
+                    </div>
+                    <div class="col-6">
+                        <p class="mb-0"><strong>Disetujui:</strong> @ViewBag.TotalDisetujui</p>
+                        <p class="mb-0"><strong>Ditolak:</strong> @ViewBag.TotalDitolak</p>
+                    </div>
+                </div>
+            </div>
+        }
+        else
+        {
+            <div class="alert alert-info">
+                <i class="fas fa-info-circle"></i> Tidak ada data izin untuk ditampilkan.
+            </div>
+        }
+    </div>
+</div>
+
+@section Scripts {
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.5.31/jspdf.plugin.autotable.min.js"></script>
+    
+    <script>
+        function exportToExcel() {
+            var table = document.getElementById('laporanTable');
+            var html = table.outerHTML;
+            var url = 'data:application/vnd.ms-excel,' + encodeURIComponent(html);
+            var link = document.createElement('a');
+            link.href = url;
+            link.download = 'Laporan_Izin_' + new Date().toISOString().slice(0,10) + '.xls';
+            link.click();
+        }
+
+        function exportToPDF() {
+            const { jsPDF } = window.jspdf;
+            const doc = new jsPDF('l', 'mm', 'a4'); // landscape orientation
+
+            // Add title
+            doc.setFontSize(16);
+            doc.text('LAPORAN IZIN SISWA', doc.internal.pageSize.getWidth() / 2, 15, { align: 'center' });
+            
+            doc.setFontSize(12);
+            doc.text('Sistem Izin Siswa', doc.internal.pageSize.getWidth() / 2, 22, { align: 'center' });
+            
+            doc.setFontSize(10);
+            doc.text('Tanggal Cetak: ' + new Date().toLocaleDateString('id-ID'), doc.internal.pageSize.getWidth() / 2, 28, { align: 'center' });
+
+            // Get table data
+            var table = document.getElementById('laporanTable');
+            var rows = [];
+            
+            // Get headers
+            var headers = [];
+            table.querySelectorAll('thead th').forEach(th => {
+                headers.push(th.textContent.trim());
+            });
+
+            // Get body rows
+            table.querySelectorAll('tbody tr').forEach(tr => {
+                var row = [];
+                tr.querySelectorAll('td').forEach(td => {
+                    // Get text content, handling badges
+                    var badge = td.querySelector('.badge');
+                    if (badge) {
+                        row.push(badge.textContent.trim());
+                    } else {
+                        row.push(td.textContent.trim());
+                    }
+                });
+                rows.push(row);
+            });
+
+            // Add table
+            doc.autoTable({
+                head: [headers],
+                body: rows,
+                startY: 35,
+                styles: { 
+                    fontSize: 8,
+                    cellPadding: 2
+                },
+                headStyles: { 
+                    fillColor: [102, 126, 234],
+                    textColor: 255,
+                    fontStyle: 'bold'
+                },
+                alternateRowStyles: {
+                    fillColor: [245, 245, 245]
+                }
+            });
+
+            // Add footer with statistics
+            var finalY = doc.lastAutoTable.finalY + 10;
+            doc.setFontSize(10);
+            doc.text('Total Izin: @ViewBag.TotalIzin', 14, finalY);
+            doc.text('Menunggu: @ViewBag.TotalMenunggu', 14, finalY + 6);
+            doc.text('Disetujui: @ViewBag.TotalDisetujui', 80, finalY);
+            doc.text('Ditolak: @ViewBag.TotalDitolak', 80, finalY + 6);
+
+            // Save PDF
+            doc.save('Laporan_Izin_' + new Date().toISOString().slice(0,10) + '.pdf');
+        }
+    </script>
+
+    <style>
+        @@media print {
+            .no-print {
+                display: none !important;
+            }
+            
+            .print-only {
+                display: block !important;
+            }
+
+            .sidebar {
+                display: none !important;
+            }
+
+            .content-wrapper {
+                padding: 20px !important;
+            }
+
+            body {
+                background: white !important;
+            }
+
+            .card {
+                box-shadow: none !important;
+                border: 1px solid #ddd !important;
+            }
+
+            .table {
+                font-size: 10pt;
+            }
+
+            .badge {
+                border: 1px solid #000;
+                padding: 2px 6px;
+            }
+
+            @@page {
+                margin: 1cm;
+            }
+        }
+    </style>
+}

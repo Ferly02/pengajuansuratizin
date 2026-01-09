@@ -1,0 +1,39 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <PropertyGroup>
+    <TargetFramework>net9.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <EnableDefaultContentItems>false</EnableDefaultContentItems>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.AspNetCore.Mvc.Razor.RuntimeCompilation" Version="9.0.0" />
+    <PackageReference Include="MongoDB.Driver" Version="2.29.0" />
+    <PackageReference Include="MongoDB.Bson" Version="2.29.0" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Compile Include="Program.cs" />
+    <Compile Include="Controllers\*.cs" />
+    <Compile Include="Models\*.cs" />
+    <Compile Include="Data\*.cs" />
+    <Compile Include="Helpers\*.cs" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Content Include="wwwroot\**" />
+    <Content Include="appsettings.json" />
+    <Content Include="appsettings.*.json" />
+    <Content Include="Views\Dashboard\*.cshtml" />
+    <Content Include="Views\Auth\*.cshtml" />
+    <Content Include="Views\Izin\*.cshtml" />
+    <Content Include="Views\Verifikasi\*.cshtml" />
+    <Content Include="Views\Admin\*.cshtml" />
+    <Content Include="Views\Shared\_LayoutDashboard.cshtml" />
+    <Content Include="Views\_ViewStart.cshtml" />
+    <Content Include="Views\_ViewImports.cshtml" />
+  </ItemGroup>
+
+</Project>

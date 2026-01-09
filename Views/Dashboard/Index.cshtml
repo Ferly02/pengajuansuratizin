@@ -1,0 +1,136 @@
+@{
+    ViewData["Title"] = "Dashboard";
+    Layout = "_LayoutDashboard";
+}
+
+<h2 class="mb-4"><i class="fas fa-home"></i> Dashboard</h2>
+
+@if (ViewBag.Role == eXpressAPP.Models.UserRole.Siswa)
+{
+    <div class="row">
+        <div class="col-md-3">
+            <div class="card stat-card primary">
+                <h3>@ViewBag.TotalIzin</h3>
+                <p class="text-muted mb-0">Total Izin</p>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card stat-card warning">
+                <h3>@ViewBag.IzinMenunggu</h3>
+                <p class="text-muted mb-0">Menunggu</p>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card stat-card success">
+                <h3>@ViewBag.IzinDisetujui</h3>
+                <p class="text-muted mb-0">Disetujui</p>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card stat-card danger">
+                <h3>@ViewBag.IzinDitolak</h3>
+                <p class="text-muted mb-0">Ditolak</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="card-body">
+            <h5 class="card-title"><i class="fas fa-info-circle"></i> Selamat Datang</h5>
+            <p>Anda dapat mengajukan izin melalui menu <strong>Ajukan Izin</strong> dan melihat status izin Anda di menu <strong>Izin Saya</strong>.</p>
+            <a href="@Url.Action("Create", "Izin")" class="btn btn-primary">
+                <i class="fas fa-plus-circle"></i> Ajukan Izin Baru
+            </a>
+        </div>
+    </div>
+}
+else if (ViewBag.Role == eXpressAPP.Models.UserRole.Guru)
+{
+    @if (ViewBag.HasGuruData == false)
+    {
+        <div class="alert alert-danger">
+            <h5><i class="fas fa-exclamation-triangle"></i> Data Guru Tidak Lengkap</h5>
+            <p>@ViewBag.ErrorMessage</p>
+            <hr>
+            <h6><i class="fas fa-tools"></i> Cara Memperbaiki:</h6>
+            <ol>
+                <li>Jalankan script: <code style="background-color: #f8f9fa; padding: 2px 6px; border-radius: 3px; color: #d63384;">AddGuruData.bat</code> untuk menambahkan data guru</li>
+                <li>Atau jalankan: <code style="background-color: #f8f9fa; padding: 2px 6px; border-radius: 3px; color: #d63384;">RunSeedData.bat</code> untuk menambahkan semua data</li>
+                <li>Atau baca panduan: <strong>README_FIX_VERIFIKASI.md</strong></li>
+            </ol>
+            <a href="@Url.Action("Logout", "Auth")" class="btn btn-secondary mt-2">
+                <i class="fas fa-sign-out-alt"></i> Logout
+            </a>
+        </div>
+    }
+    
+    <div class="row">
+        <div class="col-md-6">
+            <div class="card stat-card warning">
+                <h3>@ViewBag.IzinMenunggu</h3>
+                <p class="text-muted mb-0">Izin Menunggu Verifikasi</p>
+            </div>
+        </div>
+        <div class="col-md-6">
+            <div class="card stat-card primary">
+                <h3>@ViewBag.WaliKelas</h3>
+                <p class="text-muted mb-0">Wali Kelas</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="card-body">
+            <h5 class="card-title"><i class="fas fa-info-circle"></i> Selamat Datang, Guru</h5>
+            @if (ViewBag.HasGuruData == false)
+            {
+                <div class="alert alert-warning">
+                    <i class="fas fa-exclamation-circle"></i> Anda tidak dapat mengakses menu Verifikasi Izin karena data guru belum lengkap.
+                </div>
+            }
+            else
+            {
+                <p>Anda dapat memverifikasi pengajuan izin siswa melalui menu <strong>Verifikasi Izin</strong>.</p>
+                <a href="@Url.Action("Index", "Verifikasi")" class="btn btn-primary">
+                    <i class="fas fa-check-circle"></i> Lihat Pengajuan Izin
+                </a>
+            }
+        </div>
+    </div>
+}
+else if (ViewBag.Role == eXpressAPP.Models.UserRole.Admin)
+{
+    <div class="row">
+        <div class="col-md-3">
+            <div class="card stat-card primary">
+                <h3>@ViewBag.TotalSiswa</h3>
+                <p class="text-muted mb-0">Total Siswa</p>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card stat-card success">
+                <h3>@ViewBag.TotalGuru</h3>
+                <p class="text-muted mb-0">Total Guru</p>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card stat-card warning">
+                <h3>@ViewBag.TotalIzin</h3>
+                <p class="text-muted mb-0">Total Izin</p>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card stat-card danger">
+                <h3>@ViewBag.IzinMenunggu</h3>
+                <p class="text-muted mb-0">Menunggu</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="card-body">
+            <h5 class="card-title"><i class="fas fa-info-circle"></i> Selamat Datang, Admin</h5>
+            <p>Anda dapat mengelola data siswa, guru, dan melihat laporan izin.</p>
+        </div>
+    </div>
+}

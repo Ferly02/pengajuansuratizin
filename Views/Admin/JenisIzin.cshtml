@@ -1,0 +1,57 @@
+@model IEnumerable<eXpressAPP.Models.JenisIzin>
+@{
+    ViewData["Title"] = "Jenis Izin";
+    Layout = "_LayoutDashboard";
+}
+
+<h2 class="mb-4"><i class="fas fa-list"></i> Jenis Izin</h2>
+
+<div class="card">
+    <div class="card-body">
+        <h5 class="card-title mb-3">Daftar Jenis Izin</h5>
+
+        @if (Model.Any())
+        {
+            <div class="table-responsive">
+                <table class="table table-hover">
+                    <thead>
+                        <tr>
+                            <th>No</th>
+                            <th>Nama Jenis Izin</th>
+                            <th>Deskripsi</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @{ int no = 1; }
+                        @foreach (var jenis in Model)
+                        {
+                            <tr>
+                                <td>@no</td>
+                                <td>@jenis.Nama</td>
+                                <td>@jenis.Deskripsi</td>
+                                <td>
+                                    @if (jenis.IsActive)
+                                    {
+                                        <span class="badge bg-success">Aktif</span>
+                                    }
+                                    else
+                                    {
+                                        <span class="badge bg-secondary">Tidak Aktif</span>
+                                    }
+                                </td>
+                            </tr>
+                            no++;
+                        }
+                    </tbody>
+                </table>
+            </div>
+        }
+        else
+        {
+            <div class="alert alert-info">
+                <i class="fas fa-info-circle"></i> Belum ada data jenis izin.
+            </div>
+        }
+    </div>
+</div>

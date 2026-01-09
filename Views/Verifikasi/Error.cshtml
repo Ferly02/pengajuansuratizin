@@ -1,0 +1,114 @@
+@{
+    ViewData["Title"] = ViewBag.ErrorTitle ?? "Error";
+    Layout = "_LayoutDashboard";
+}
+
+<div class="container mt-4">
+    <div class="card border-danger">
+        <div class="card-header bg-danger text-white">
+            <h4 class="mb-0">
+                <i class="fas fa-exclamation-triangle"></i> @ViewBag.ErrorTitle
+            </h4>
+        </div>
+        <div class="card-body">
+            <div class="alert alert-danger">
+                <h5><i class="fas fa-times-circle"></i> @ViewBag.ErrorMessage</h5>
+            </div>
+
+            <div class="alert alert-info">
+                <h6><i class="fas fa-info-circle"></i> Solusi:</h6>
+                <p>@ViewBag.ErrorSolution</p>
+            </div>
+
+            @if (ViewBag.ErrorSteps != null)
+            {
+                <div class="card">
+                    <div class="card-body">
+                        <h6><i class="fas fa-list-ol"></i> Langkah-langkah Perbaikan:</h6>
+                        <ol>
+                            @foreach (var step in ViewBag.ErrorSteps)
+                            {
+                                <li>@step</li>
+                            }
+                        </ol>
+                    </div>
+                </div>
+            }
+
+            <div class="mt-4">
+                <h6><i class="fas fa-book"></i> Dokumentasi Bantuan:</h6>
+                <ul>
+                    <li><strong>README_FIX_VERIFIKASI.md</strong> - Panduan lengkap memperbaiki error verifikasi</li>
+                    <li><strong>TROUBLESHOOTING_VERIFIKASI.md</strong> - Troubleshooting detail</li>
+                    <li><strong>CARA_TAMBAH_AKUN.md</strong> - Cara menambah data guru manual</li>
+                </ul>
+            </div>
+
+            <div class="mt-4">
+                <h6><i class="fas fa-terminal"></i> Script Helper:</h6>
+                <div class="bg-light p-3 rounded">
+                    <p class="mb-2"><strong>Windows (Command Prompt):</strong></p>
+                    <code>RunDiagnostic.bat</code>
+                    
+                    <p class="mb-2 mt-3"><strong>PowerShell:</strong></p>
+                    <code>powershell -ExecutionPolicy Bypass -File RunDiagnostic.ps1</code>
+                    
+                    <p class="mb-2 mt-3"><strong>MongoDB Shell:</strong></p>
+                    <code>mongosh mongodb://localhost:27017/PengajuanSuratIzin --file FixGuruData.js</code>
+                </div>
+            </div>
+
+            <div class="mt-4">
+                <a href="@Url.Action("Index", "Dashboard")" class="btn btn-primary">
+                    <i class="fas fa-home"></i> Kembali ke Dashboard
+                </a>
+                <a href="@Url.Action("Logout", "Auth")" class="btn btn-secondary">
+                    <i class="fas fa-sign-out-alt"></i> Logout
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <div class="card mt-4">
+        <div class="card-header bg-warning">
+            <h5 class="mb-0"><i class="fas fa-question-circle"></i> Mengapa Error Ini Terjadi?</h5>
+        </div>
+        <div class="card-body">
+            <p>Error ini terjadi karena akun Anda memiliki role <strong>Guru</strong>, tetapi data detail guru belum ada di database.</p>
+            
+            <p>Sistem memerlukan data berikut untuk setiap guru:</p>
+            <ul>
+                <li><strong>NIP</strong> - Nomor Induk Pegawai</li>
+                <li><strong>Mata Pelajaran</strong> - Mata pelajaran yang diampu</li>
+                <li><strong>Wali Kelas</strong> - Kelas yang menjadi tanggung jawab</li>
+                <li><strong>No Telepon</strong> - Nomor kontak</li>
+            </ul>
+
+            <p>Data ini diperlukan agar sistem dapat:</p>
+            <ul>
+                <li>Menampilkan izin siswa yang sesuai dengan kelas Anda</li>
+                <li>Mencatat siapa yang memverifikasi izin</li>
+                <li>Mengirim notifikasi ke guru yang tepat</li>
+            </ul>
+        </div>
+    </div>
+</div>
+
+<style>
+    .card {
+        box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        margin-bottom: 20px;
+    }
+    
+    code {
+        background-color: #f8f9fa;
+        padding: 4px 8px;
+        border-radius: 4px;
+        color: #d63384;
+        font-family: 'Courier New', monospace;
+    }
+    
+    .bg-light {
+        background-color: #f8f9fa !important;
+    }
+</style>
