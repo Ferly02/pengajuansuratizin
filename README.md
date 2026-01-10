@@ -172,7 +172,7 @@ Terbit       Penolakan
 ---
  8. Struktur Project
 
-
+```
 sistem-izin-siswa/
 ├── Controllers/          # Controller MVC
 │   ├── AuthController.cs
@@ -199,7 +199,7 @@ sistem-izin-siswa/
 ├── *.bat                # Script helper
 ├── *.js                 # MongoDB scripts
 └── *.md                 # Dokumentasi
-
+```
 
 ---
 9. *Akses aplikasi*
